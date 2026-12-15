@@ -1,6 +1,5 @@
-# Source after: conda activate roman
-# Current operational context pinned on 2026-09-25; simulation context 0055 has invalid references.
-export CRDS_PATH='/path/to/Roman_I-Sim_reduction/crds_cache'
+# Source after activating the current Roman environment.
+export CRDS_PATH="${CRDS_PATH:-$HOME/.cache/roman-crds}"
 export CRDS_SERVER_URL='https://roman-crds.stsci.edu'
 export CRDS_OBSERVATORY='roman'
-export CRDS_CONTEXT='roman_0072.pmap'
+export CRDS_CONTEXT="${CRDS_CONTEXT:-roman_0104.pmap}"

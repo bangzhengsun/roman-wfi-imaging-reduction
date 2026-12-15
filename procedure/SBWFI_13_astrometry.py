@@ -2,6 +2,7 @@
 """Individually align Roman frames to simulation truth using SExtractor centroids."""
 from pathlib import Path
 import argparse,json,copy,os
+from importlib.metadata import version
 import numpy as np
 from astropy.table import Table
 from astropy.coordinates import SkyCoord
@@ -53,7 +54,7 @@ def main():
                 for j in order:
                     if sep[j].arcsec<.1 and int(idx[j]) not in used:keep.append(int(j));used.add(int(idx[j]))
                 keep=np.array(keep,dtype=int);assert len(keep)>=10
-                metrics=dict(stem=stem,input=str(path),output=str(target),reference=str(refpath),reference_stars=len(ref),input_sources=len(cat),parameters=OPTIONS,before=stats(before[keep],refsky[idx[keep]]),after=stats(after[keep],refsky[idx[keep]]),fit_info=dict(aligned.meta.wcs_fit_results),romancal='1.1.0',crds_context=os.environ.get('CRDS_CONTEXT'))
+                metrics=dict(stem=stem,input=str(path),output=str(target),reference=str(refpath),reference_stars=len(ref),input_sources=len(cat),parameters=OPTIONS,before=stats(before[keep],refsky[idx[keep]]),after=stats(after[keep],refsky[idx[keep]]),fit_info=dict(aligned.meta.wcs_fit_results),romancal=version('romancal'),crds_context=os.environ.get('CRDS_CONTEXT'))
                 residual=Table({'id':cat['id'][keep],'reference_row':idx[keep],'before_mas':before[keep].separation(refsky[idx[keep]]).mas,'after_mas':after[keep].separation(refsky[idx[keep]]).mas})
                 residual.write(out/f'{stem}_residuals.ecsv',overwrite=True)
                 aligned.meta.filename=target.name;aligned.save(str(target));library.shelve(aligned,0)

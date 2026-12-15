@@ -7,7 +7,7 @@ export ROMAN_REDUCTION_ROOT="${ROMAN_REDUCTION_ROOT:-$(cd "$procedure_dir/.." &&
 export CRDS_PATH="${CRDS_PATH:-$ROMAN_REDUCTION_ROOT/crds_cache}"
 export CRDS_SERVER_URL=https://roman-crds.stsci.edu
 export CRDS_OBSERVATORY=roman
-export CRDS_CONTEXT=roman_0072.pmap
+export CRDS_CONTEXT="${CRDS_CONTEXT:-roman_0104.pmap}"
 export MPLCONFIGDIR="${MPLCONFIGDIR:-$ROMAN_REDUCTION_ROOT/.matplotlib}"
 log_dir="$ROMAN_REDUCTION_ROOT/logs"
 mkdir -p "$log_dir"

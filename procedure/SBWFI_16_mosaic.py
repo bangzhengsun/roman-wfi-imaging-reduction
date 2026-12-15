@@ -16,7 +16,7 @@ from romancal.pipeline import MosaicPipeline
 class ExposureGroupedLibrary(ModelLibrary):
  """Propagate explicit association exposure groups into borrowed model metadata.
 
- Roman1.1.0's override omits this base-library behavior. These edits live in
+ Roman 1.1.0 and 1.2.0's override omits this base-library behavior. These edits live in
  working models only; the calibrated ASDF inputs are never rewritten.
  """
  def _assign_member_to_model(self, model, member):
@@ -28,7 +28,7 @@ def main():
  p.add_argument('--input-dir',type=Path,default=root/'stage2_flux');p.add_argument('--output-dir',type=Path,default=root/'stage3_60mas')
  p.add_argument('--product',default='Roman_ISim_F106_60mas_northup');p.add_argument('--run',action='store_true');p.add_argument('--in-memory',action='store_true',help='Keep input library and intermediate median stack in RAM; requires substantial RAM')
  p.add_argument('--detectors',nargs='+',type=int,default=list(range(1,19)),help='Detector numbers to include, e.g.1 2 3 4 5')
- a=p.parse_args();assert version('romancal')=='1.1.0','Review parameters after version changes'
+ a=p.parse_args();assert version('romancal')=='1.2.0','Review parameters after version changes'
  selected={f'WFI{i:02d}' for i in a.detectors};assert selected and all(1<=i<=18 for i in a.detectors)
  files=[f for f in sorted(a.input_dir.resolve().glob('r*_bkgsub_flux.asdf')) if f.name.split('_')[2].upper() in selected];assert len(files)==4*len(selected),f'Expected{4*len(selected)} inputs, found{len(files)}'
  detectors={};footprints=[]

@@ -1,4 +1,4 @@
-"""Resumable, per-step Roman 1.1.0 imaging calibration through flatfield.
+"""Resumable, per-step Roman 1.2.0 imaging calibration through flatfield.
 
 Each saved ASDF checkpoint includes the complete data model; JSON companions
 record the execution boundary. No pixel-only FITS files are used for restart.
@@ -61,8 +61,8 @@ def save_checkpoint(model, dest, state):
 
 
 def environment_check():
-    if version('romancal') != '1.1.0':
-        raise RuntimeError('This sequence is verified for romancal 1.1.0; review it before changing versions.')
+    if version('romancal') != '1.2.0':
+        raise RuntimeError('This sequence is interface-checked for romancal 1.2.0; review it before changing versions.')
     if os.environ.get('CRDS_OBSERVATORY') != 'roman' or os.environ.get('CRDS_SERVER_URL') != 'https://roman-crds.stsci.edu':
         raise RuntimeError('Activate roman and source procedure/roman_env.sh first.')
     context = os.environ.get('CRDS_CONTEXT', '')
@@ -95,6 +95,8 @@ def run_until(input_file, stop, output_dir, config=None):
         raise ValueError(f'{stop} is already complete; start a new branch from an earlier checkpoint.')
     if state.get('context') and state['context'] != os.environ['CRDS_CONTEXT']:
         raise ValueError('CRDS context changed mid-reduction; restart from the raw file in a new directory.')
+    if state.get('romancal') and state['romancal'] != version('romancal'):
+        raise ValueError('romancal changed mid-reduction; restart from raw in a new directory.')
     state.update(context=os.environ['CRDS_CONTEXT'], romancal=version('romancal'))
     current = Path(input_file).resolve()
     outdir = Path(output_dir).resolve()
